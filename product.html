@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .product-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-detail-image {
+            width: 100%;
+            height: 450px;
+            object-fit: contain;
+        }
+
+        .product-detail-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .product-detail-description {
+            color: #6c757d;
+            line-height: 1.7;
+        }
+
+        .product-price {
+            color: #198754;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .buy-btn {
+            margin-top: 20px;
+            padding: 10px 25px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container py-5">
+        <a href="index.html" class="btn btn-secondary mb-4">
+            <i class="bi bi-caret-left-fill"></i>
+            Back
+        </a>
+        <div id="productdetails" class="row product-container">
+            <!-- Product details will be loaded here -->
+        </div>
+
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const productid = urlParams.get("id");
+
+        async function loadProduct() {
+            try {
+                const res = await fetch(`https://fakestoreapi.com/products/${productid}`);
+                const product = await res.json();
+
+                const container = document.getElementById("productdetails");
+
+                container.innerHTML = `
+                        <div class="col-md-6">
+                            <img src="${product.image}" class="product-detail-image" alt="${product.title}">
+                        </div>
+                        <div class="col-md-6">
+                            <h2 class="product-detail-title">${product.title}</h2>
+                            <p class="product-detail-description">${product.description}</p>
+                            <h3 class="product-price">${product.price}</h3>
+                            <button class="btn btn-success buy-btn">Buy Now</button>
+                        </div>
+                `;
+            } catch (error) {
+                console.error("Error", error);
+            }
+        }
+        loadProduct();
+    </script>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+
+</html>
